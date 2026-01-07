@@ -1,0 +1,127 @@
+﻿@model BbosePreJunDec2025_WebApp.ViewModels.StudentPreviewViewModel
+
+<style>
+    .modal-header {
+        background-color: #007bff;
+        color: white;
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .modal-body {
+        background-color: #eaf6ff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .modal-footer {
+        background-color: #f1f3f5;
+    }
+
+    .img-thumbnail {
+        border: 1px solid #ced4da;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th {
+        background-color: #f8f9fa;
+        width: 200px;
+        font-weight: 600;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .table tbody tr:nth-child(odd) {
+        background-color: #fdfdfd;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #f1f8ff;
+    }
+
+    .table tbody tr:hover {
+        background-color: #d9eefe;
+    }
+</style>
+
+<div class="modal-header">
+    <h5 class="modal-title fw-semibold">
+        👤 Student Details Preview
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body px-4 py-3">
+    <!-- Photo & Signature -->
+    <div class="row mb-4">
+        <div class="col-md-6 text-center">
+            <label class="fw-semibold text-primary">Photo</label><br />
+            <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Photo/{Model.PhotoPath}")" alt="Photo" class="img-thumbnail mt-2" style="max-height:150px;" />
+           
+        </div>
+        <div class="col-md-6 text-center">
+            <label class="fw-semibold text-primary">Signature</label><br />
+            <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Sign/{Model.SignaturePath}")" alt="Photo" class="img-thumbnail mt-2" style="max-height:150px;" />
+        </div>
+    </div>
+
+    <!-- Basic Details -->
+    <h6 class="fw-bold text-primary mb-3">📄 Basic Details</h6>
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm shadow-sm">
+            <tbody>
+                <tr><th>Registration No</th><td>@Model.RegistrationNumber</td></tr>
+                <tr><th>Student Name</th><td>@Model.StudentFullName</td></tr>
+                <tr><th>Father's Name</th><td>@Model.FatherName</td></tr>
+                <tr><th>Mother's Name</th><td>@Model.MotherName</td></tr>
+                <tr><th>Date of Birth</th><td>@Model.DateOfBirth?.ToString("dd-MM-yyyy")</td></tr>
+                <tr><th>Gender</th><td>@Model.GenderName</td></tr>
+                <tr><th>Caste Category</th><td>@Model.CasteCategoryName</td></tr>
+                <tr><th>College</th><td>@Model.CollegeName</td></tr>
+                <tr><th>Exam Type</th><td>@Model.ExamType</td></tr>
+                <tr><th>Admission Type</th><td>@Model.AdmissionType</td></tr>
+                <tr><th>Mobile No</th><td>@Model.MobileNo</td></tr>
+                <tr><th>Email</th><td>@Model.EmailId</td></tr>
+                <tr><th>Address</th><td>@Model.Address</td></tr>
+                <tr><th>Pin Code</th><td>@Model.PinCode</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Subjects -->
+    <h6 class="fw-bold text-primary mt-4 mb-3">📚 Subjects Applied</h6>
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm shadow-sm">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Subject Code</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Subjects != null && Model.Subjects.Any())
+                {
+                    foreach (var subject in Model.Subjects)
+                    {
+                        <tr>
+                            <td>@subject.SubjectName</td>
+                            <td>@subject.SubjectCode</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-center text-muted">No subjects applied</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+</div>

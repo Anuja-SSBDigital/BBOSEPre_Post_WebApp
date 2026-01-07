@@ -1,0 +1,361 @@
+﻿@model BbosePreJunDec2025_WebApp.ViewModels.DashBoardViewModel
+
+@{
+    ViewData["Title"] = "College Dashboard";
+    Layout = "_Layout";
+}
+
+@{
+    var dummyDoc = Model.activeDocumentsLinks
+        .FirstOrDefault(x => x.DocumentName?.ToLower().Contains("dummy") == true);
+
+    var practicalDoc = Model.activeDocumentsLinks
+        .FirstOrDefault(x => x.DocumentName?.ToLower().Contains("practical") == true);
+
+    var theoryDoc = Model.activeDocumentsLinks
+        .FirstOrDefault(x => x.DocumentName?.ToLower().Contains("theory") == true);
+}
+
+<!-- Global Font & Table Styling -->
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.25px;
+        line-height: 1.6;
+        background-color: #cfe2f3; /* 🌥 Light bluish background */
+        margin: 0;
+        padding: 0;
+    }
+
+    h2, h4 {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .btn {
+        font-weight: 500;
+        letter-spacing: 0.4px;
+    }
+
+    table th, table td {
+        font-size: 0.92rem;
+    }
+
+    input.form-control {
+        font-size: 0.9rem;
+    }
+
+    #studentTable {
+        border: 1px solid #343a40; /* Dark outer border */
+    }
+
+        #studentTable th,
+        #studentTable td {
+            border: 1px solid #343a40 !important; /* Dark cell borders */
+        }
+
+        #studentTable thead {
+            background-color: #d1e7ff;
+        }
+
+        /* ✅ Zebra striping */
+        #studentTable tbody tr:nth-child(odd) {
+            background-color: #e7f1ff;
+        }
+
+        #studentTable tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        #studentTable tbody tr:hover {
+            background-color: #fff3cd;
+        }
+</style>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: white; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <h4 class="mb-3 text-primary">Loading Dashboard...</h4>
+    <div class="progress w-50" style="height: 25px;">
+        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">0%</div>
+    </div>
+</div>
+
+<!-- Main Dashboard Content -->
+<div id="mainContent" style="display: none; font-family: 'Segoe UI', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.25px; line-height: 1.6;">
+    <div class="d-flex flex-column align-items-center text-center mb-4">
+        <!-- Logo from wwwroot/images/logo.png -->
+        <img src="~/images/bbose_logo.jpg" alt="BBOSE Logo" class="mb-3" style="max-height: 100px;" />
+        <h2 class="text-primary fw-bold">12th BBOSE JUNE & DECEMBER EXAM 2025</h2>
+    </div>
+
+    <div class="mb-4 p-4 border rounded bg-white shadow-sm">
+        <div class="mb-2"><strong class="text-primary">Study Center Code:</strong> @Model.CollegeCode</div>
+        <div class="mb-2"><strong class="text-primary">Study Center Name:</strong> @Model.CollegeName</div>
+    </div>
+
+    <div>
+        @foreach (var doc in Model.activeDocumentsLinks)
+        {
+            <button class="btn btn-danger btn-sm mb-3" onclick="downloadDocument('@doc.DocumentUrl')">
+                <i class="bi bi-download me-1"></i> @doc.DocumentMessage
+            </button>
+        }
+    </div>
+
+    <!-- Student Table -->
+    <div class="table-responsive shadow-sm rounded bg-white p-3">
+        <!-- Download Selected Button -->
+        <div class="d-flex gap-2 mb-2">
+           @*  <button id="downloadSelectedDummyBtn" class="btn btn-danger btn-sm text-white" disabled onclick="downloadSelected()">
+                <i class="bi bi-download me-1"></i> Download Selected
+            </button> *@
+
+             <button id="downloadSelectedTheoryBtn" class="btn btn-danger btn-sm text-white" disabled onclick="downloadSelectedTheory()">
+                <i class="bi bi-download me-1"></i> Download Selected Theory
+            </button>
+
+            <button id="downloadSelectedPracticalBtn" class="btn btn-danger btn-sm text-white" disabled onclick="downloadSelectedPractical()">
+                <i class="bi bi-download me-1"></i> Download Selected Practical
+            </button> 
+        </div>
+
+
+        <table id="studentTable" class="table table-hover align-middle mb-0">
+            <thead class="text-center">
+                <tr>
+                    <th style="width: 40px;">
+                        <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th style="min-width: 200px;">
+                        Registration No
+                        <input type="text" class="form-control form-control-sm mt-1" placeholder="Search  Reg. No" onkeyup="filterTable()" id="searchRegNo" /> 
+                    </th>
+                    <th style="min-width: 200px;">
+                        Student Name
+                        <input type="text" class="form-control form-control-sm mt-1" placeholder="Search Name" onkeyup="filterTable()" id="searchName" />
+                    </th>
+                    <th style="min-width: 200px;">Father Name</th>
+                    <th style="min-width: 160px;">Actions</th>
+                    <th style="min-width: 160px;">Download</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                @foreach (var student in Model.studentBasicInfoDtos)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="studentCheckbox" value="@student.RegistrationNumber" />
+                        </td>
+                        <td>@student.RegistrationNumber</td>
+                        <td>@student.StudentFullName</td>
+                        <td>@student.FatherName</td>
+                        <td>
+                            <button class="btn btn-info btn-sm text-white" data-bs-toggle="modal" data-bs-target="#studentPreviewModal" data-url="@Url.Action("Preview", "Home", new { regNo = student.RegistrationNumber })">Preview</button>
+                            <a class="btn btn-primary btn-sm ms-1 text-white" href="@Url.Action("Edit", "Home", new { regNo = student.RegistrationNumber })">Edit</a>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column gap-2">
+                                @if (dummyDoc != null)
+                                {
+                                    <button class="btn btn-danger btn-sm text-white shadow-sm" onclick="downloadDocument('@Url.Action("DummyDownload", "Home", new { regNo = student.RegistrationNumber })')">
+                                        <i class="bi bi-download me-1"></i> Dummy Admit Card
+                                    </button>
+                                }
+                                @if (practicalDoc != null)
+                                {
+                                    <button class="btn btn-danger btn-sm text-white shadow-sm" onclick="downloadDocument('@Url.Action("PracticalAdmitcard", "Home", new { regNo = student.RegistrationNumber })')">
+                                        <i class="bi bi-download me-1"></i> Practical Admit Card
+                                    </button>
+                                }
+                                @if (theoryDoc != null)
+                                {
+                                    <button class="btn btn-danger btn-sm text-white shadow-sm" onclick="downloadDocument('@Url.Action("TheoryAdmitcard", "Home", new { regNo = student.RegistrationNumber })')">
+                                        <i class="bi bi-download me-1"></i> Theory Admit Card
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div id="pagination" class="mt-4 d-flex justify-content-center gap-2 flex-wrap"></div>
+
+    <!-- Student Preview Modal -->
+    <div class="modal fade" id="studentPreviewModal" tabindex="-1" aria-labelledby="studentPreviewLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content" id="studentPreviewContent">
+                <!-- AJAX-loaded content -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const rowsPerPage = 20;
+        let currentPage = 1;
+
+               function matchesFilter(row) {
+            const regInput = document.getElementById("searchRegNo").value.toLowerCase();
+            const nameInput = document.getElementById("searchName").value.toLowerCase();
+
+            const regText = row.cells[1]?.innerText.toLowerCase() || "";   // Registration No
+            const nameText = row.cells[2]?.innerText.toLowerCase() || "";  // Student Name
+
+            return regText.includes(regInput) && nameText.includes(nameInput);
+        }
+
+        function paginateAndFilter() {
+            const rows = Array.from(document.querySelectorAll("#studentTable tbody tr"));
+            const filteredRows = rows.filter(matchesFilter);
+            const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+            const paginationContainer = document.getElementById("pagination");
+
+            rows.forEach(row => row.style.display = "none");
+            const startIdx = (currentPage - 1) * rowsPerPage;
+            const endIdx = currentPage * rowsPerPage;
+            filteredRows.slice(startIdx, endIdx).forEach(row => row.style.display = "");
+
+            paginationContainer.innerHTML = "";
+            if (filteredRows.length === 0) {
+                paginationContainer.innerHTML = '<span class="text-danger">No matching records found.</span>';
+                return;
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = i;
+                btn.className = `btn btn-sm me-1 ${i === currentPage ? "btn-primary" : "btn-outline-primary"}`;
+                btn.onclick = () => { currentPage = i; paginateAndFilter(); };
+                paginationContainer.appendChild(btn);
+            }
+        }
+
+        $(document).ready(function () {
+            $('#studentPreviewModal').on('show.bs.modal', function (event) {
+                const button = $(event.relatedTarget);
+                const url = button.data('url');
+                if (url) {
+                    $.get(url).done(function (data) {
+                        $('#studentPreviewContent').html(data);
+                    }).fail(function () {
+                        $('#studentPreviewContent').html('<div class="p-3 text-danger">Failed to load student preview.</div>');
+                    });
+                }
+            });
+
+            document.getElementById("searchName").addEventListener("keyup", () => { currentPage = 1; paginateAndFilter(); });
+            document.getElementById("searchRegNo").addEventListener("keyup", () => { currentPage = 1; paginateAndFilter(); });
+            paginateAndFilter();
+        });
+
+        function downloadDocument(url) {
+            if (url && url !== "null") {
+                window.open(url, '_blank');
+            } else {
+                alert("Document link is not available.");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let progress = 0;
+            const progressBar = document.getElementById("progressBar");
+            const overlay = document.getElementById("loadingOverlay");
+            const content = document.getElementById("mainContent");
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 5) + 1;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + "%";
+                progressBar.textContent = progress + "%";
+
+                if (progress === 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        overlay.style.display = "none";
+                        content.style.display = "block";
+                    }, 500);
+                }
+            }, 50);
+        });
+
+
+                 // ✅ Select All checkbox behavior — only for current visible page
+        document.getElementById("selectAll").addEventListener("change", function () {
+            const checked = this.checked;
+
+            // Only check checkboxes for visible rows (current page)
+            document.querySelectorAll("#studentTable tbody tr").forEach(row => {
+                if (row.style.display !== "none") {
+                    const cb = row.querySelector(".studentCheckbox");
+                    if (cb) cb.checked = checked;
+                }
+            });
+
+            toggleDownloadButtons();
+        });
+        // ✅ Enable/disable all "Download Selected" buttons
+        document.querySelectorAll(".studentCheckbox").forEach(cb => {
+            cb.addEventListener("change", toggleDownloadButtons);
+        });
+
+        // ✅ Enable/disable all three buttons together
+        function toggleDownloadButtons() {
+            const anyChecked = Array.from(document.querySelectorAll(".studentCheckbox")).some(cb => cb.checked);
+           
+            document.getElementById("downloadSelectedTheoryBtn").disabled = !anyChecked;
+            document.getElementById("downloadSelectedPracticalBtn").disabled = !anyChecked;
+        }
+
+        // ✅ Common helper to get selected registration numbers
+        function getSelectedRegNos() {
+            return Array.from(document.querySelectorAll(".studentCheckbox:checked"))
+                .map(cb => cb.value);
+        }
+
+        // ✅ Handle "Download Selected Dummy"
+        function downloadSelected() {
+            const selected = getSelectedRegNos();
+            if (selected.length === 0) {
+                alert("Please select at least one student.");
+                return;
+            }
+            const url = '@Url.Action("DownloadSelectedDummy", "Home")' + '?regNos=' + selected.join(',');
+            window.open(url, '_blank');
+        }
+
+        // ✅ Handle "Download Selected Theory"
+        function downloadSelectedTheory() {
+            const selected = getSelectedRegNos();
+            if (selected.length === 0) {
+                alert("Please select at least one student.");
+                return;
+            }
+            const url = '@Url.Action("DownloadSelectedTheory", "Home")' + '?regNos=' + selected.join(',');
+            window.open(url, '_blank');
+        }
+
+        // ✅ Handle "Download Selected Practical"
+        function downloadSelectedPractical() {
+            const selected = getSelectedRegNos();
+            if (selected.length === 0) {
+                alert("Please select at least one student.");
+                return;
+            }
+            const url = '@Url.Action("DownloadSelectedPractical", "Home")' + '?regNos=' + selected.join(',');
+            window.open(url, '_blank');
+        }
+
+        // ✅ General document download function
+        function downloadDocument(url) {
+            window.open(url, '_blank');
+        }
+
+
+    </script>
+}

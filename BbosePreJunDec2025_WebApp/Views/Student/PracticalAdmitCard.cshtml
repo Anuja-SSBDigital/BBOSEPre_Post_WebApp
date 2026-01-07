@@ -1,0 +1,179 @@
+﻿@using BbosePreJunDec2025_WebApp.ViewModels
+@model BbosePreJunDec2025_WebApp.ViewModels.AdmitCardViewModel
+
+@{
+    ViewData["Title"] = "Practical Admit Card";
+
+
+}
+@if ((Model.MainSubjects == null || !Model.MainSubjects.Any()) &&
+     (Model.AdditionalSubjects == null || !Model.AdditionalSubjects.Any()))
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            alert("No practical subject for the student.");
+            window.close();
+        });
+    </script>
+}
+<!-- Download Button -->
+<div class="text-end mb-2">
+    <button class="btn btn-danger btn-sm" onclick="downloadAdmitCardPdf()">
+        <i class="bi bi-file-earmark-pdf"></i> Download PDF
+    </button>
+</div>
+
+<!-- Admit Card Content -->
+<div id="admitCardContent" class="container border rounded p-2 shadow-sm bg-white"
+     style="font-size:11px; font-family: 'Segoe UI','Noto Sans Devanagari',sans-serif; color:#212529; line-height:1.4;">
+
+    <div class="text-center mb-1">
+        <img src="~/images/bseb_logo.jpg" alt="BSEB Logo" style="height:45px;" />
+    </div>
+
+    <div class="d-flex align-items-center mb-2">
+        <img src="~/images/BBOSE_logo.jpg" class="me-1" style="height:45px;" />
+        <div class="text-center w-100">
+            <div class="fw-bold">बिहार विद्यालय परीक्षा समिति द्वारा संचालित</div>
+            <div class="fw-bold text-uppercase">बिहार मुक्त विद्यालयी शिक्षण एवं परीक्षा बोर्ड, पटना</div>
+            <div class="fw-bold text-uppercase">BIHAR BOARD OF OPEN SCHOOLING & EXAMINATION, PATNA</div>
+            <div class="fw-bold">
+                @(Model.ExamSession == "December 2025" ? "द्वितीय" : "प्रथम")  उच्चतर माध्यमिक (12वीं) परीक्षा,
+                @(Model.ExamSession == "December 2025" ? "दिसम्बर-2025" : "जून-2025") /
+                @(Model.ExamSession == "December 2025" ? "Second" : "First") Senior Secondary (12th) Examination, @Model.ExamSession
+            </div>
+            <div class="class=" fw-bold"">प्रायोगिक परीक्षा प्रवेश पत्र / Practical Admit Card </div>
+        </div>
+    </div>
+
+    <table style="font-size:11px; width:100%; table-layout:fixed; border-collapse:collapse;">
+        <tr>
+            <td style="width:20%;">Exam Roll No:</td>
+            <td style="width:30%;">@Model.ExamRollNo</td>
+            <td style="width:30%;" colspan="2"></td>
+            <td style="width:20%;" rowspan="7" align="center" valign="top">
+                @* <img src="@Model.PhotoBase64" alt="Student Photo" style="width:120px; height:160px;" /> *@
+                @* <img src="@($"https://localhost:7081/Images/Photo/{Model.PhotoFileName}")" alt="Student Photo" style="width:120px; height:160px;" /> *@
+                <img src="@($"http://intermediate.biharboardonline.com/bbose25/Images/Photo/{Model.PhotoFileName}")" alt="Student Photo" style="width:120px; height:160px;" />
+
+                <br />
+                @*<img src="@Model.SignBase64" alt="Signature" style="width:120px; height:auto; margin-top:0px;" /> *@
+                @* <img src="@($"https://localhost:7081/Images/sign/{Model.SignFileName}")" alt="Signature" style="width:120px; height:auto; margin-top:0px;" /> *@
+                <img src="@($"http://intermediate.biharboardonline.com/bbose25/Images/Sign/{Model.SignFileName}")" alt="Signature" style="width:120px; height:auto; margin-top:0px;" />
+            </td>
+        </tr>
+        <tr><td>Registration No.:</td><td>@Model.RegistrationNo</td><td colspan="2"></td></tr>
+        <tr><td>Candidate's Name:</td><td>@Model.CandidateName</td><td colspan="2"></td></tr>
+        <tr><td>Father's/Husband's Name:</td><td>@Model.FatherOrHusbandName</td><td colspan="2"></td></tr>
+        <tr><td>Mother's Name:</td><td>@Model.MotherName</td><td>Date of Birth:</td><td>@Model.DateOfBirth.ToString("dd-MM-yyyy")</td></tr>
+        <tr><td>Aadhaar No:</td><td>@Model.AadharNo</td><td>Category:</td><td>@Model.Category</td></tr>
+        <tr><td>Gender:</td><td>@Model.Gender</td><td colspan="2"></td></tr>
+        <tr><td>Study Center's Code & Name:</td><td colspan="4">@Model.StudyCenterCode - @Model.StudyCenterName</td></tr>
+        <tr><td>Examination Center's Code & Name:</td><td colspan="4">@Model.ExamCenterCode - @Model.ExamCenterName</td></tr>
+    </table>
+    <br />
+
+    <h6 class="fw-bold text-dark mt-1 mb-1">Subjects</h6>
+    <table class="table table-bordered table-sm mb-2" style="font-size: 12px; color: black; text-align: center; border: 1px solid black;">
+        <thead">
+            <tr>
+                <th>मुख्य विषय का कोड एवं नाम<br /><small>Main Subject's Code & Name</small></th>
+                <th>परीक्षा की तिथि<br /><small>Date of Exam</small></th>
+                <th>पाली<br /><small>Shift</small></th>
+                <th>परीक्षा का समय<br /><small>Time of Exam</small></th>
+            </tr>
+            </thead>
+            <tbody>
+                @foreach (var subject in Model.MainSubjects ?? new List<SubjectDetail>())
+                {
+                    <tr>
+                        <td>@subject.SubjectCode - @subject.SubjectName</td>
+                        <td>
+                            @(subject.ExamDate != null
+                                          ? subject.ExamDate.Value.ToString("dd-MM-yyyy") + " (" + subject.Examday + ")"
+                                          : "XX-XX-XXXX")
+                    </td>
+                    <td>@(string.IsNullOrWhiteSpace(subject.Examshift) ? "-" : subject.Examshift)</td>
+                    <td>@(string.IsNullOrWhiteSpace(subject.ExamTime) ? "XX:XX to XX:XX" : subject.ExamTime)</td>
+                </tr>
+                                }
+
+                @* Section Heading for Additional Subjects *@
+                @if (Model.AdditionalSubjects?.Any() == true)
+                {
+                    <tr style="background-color: #f2f2f2;">
+                        <th colspan="4" style="text-align: left; font-size: 13px; font-weight: bold;">
+                            <small>अतिरिक्त विषय का कोड एवं नाम</small><br /><small>Additional Subject's Code & Name</small>
+                        </th>
+                    </tr>
+
+                    @foreach (var subject in Model.AdditionalSubjects)
+                    {
+                        <tr>
+                            <td>@subject.SubjectCode - @subject.SubjectName</td>
+                            <td>
+                                @(subject.ExamDate != null
+                                              ? subject.ExamDate.Value.ToString("dd-MM-yyyy") + " (" + subject.Examday + ")"
+                                              : "XX-XX-XXXX")
+                    </td>
+                    <td>@(string.IsNullOrWhiteSpace(subject.Examshift) ? "-" : subject.Examshift)</td>
+                    <td>@(string.IsNullOrWhiteSpace(subject.ExamTime) ? "XX:XX to XX:XX" : subject.ExamTime)</td>
+                </tr>
+                                }
+                }
+            </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between mt-2" style="font-size:10px;">
+        <div class="text-center" style="width:45%;">
+            <div style="height:35px;"></div>
+            <div>अध्ययन केंद्र समन्वयक का हस्ताक्षर एवं मुहर</div>
+        </div>
+        <div class="text-center" style="width:45%;">
+            <img src="@Url.Content("~/images/Controller_sign.jpg")" style="height:35px;" />
+            <div>परीक्षा नियंत्रक का हस्ताक्षर</div>
+        </div>
+    </div>
+
+    <div class="mt-3 p-3 bg-white shadow-sm rounded small" style="line-height:1.2;">
+        <div class="text-center mb-2 fw-bold text-decoration-underline">
+            परीक्षार्थी के लिए आवश्यक निर्देश
+        </div>
+        <ol class="ps-3 mb-0">
+            <li>प्रायोगिक परीक्षा दिनांक 05-12-2025 से 08-12-2025 तक संचालित होगी। केन्द्राधीक्षक दिनांक 05-12-2025 से 08-12-2025 तक की अवधि में निर्धारित कार्यक्रम के अनुसार परीक्षा केन्द्र पर आवंटित सभी परीक्षार्थियों के प्रायोगिक विषयों की परीक्षा आयोजित करेंगें।</li>
+            <li>परीक्षार्थी अपने इस प्रवेश-पत्र में उल्लिखित प्रायोगिक परीक्षा केंद्रों पर निर्धारित कार्यक्रम के अनुसार प्रायोगिक विषयों की परीक्षा में सम्मिलित होंगे।</li>
+            <li>परीक्षार्थी के प्रत्येक प्रायोगिक विषय की परीक्षा के लिए 08 पृष्ठों की केवल एक ही उत्तरपुस्तिका मिलेगी। अतिरिक्त उत्तरपुस्तिका नहीं दी जाएगी। परीक्षार्थी उत्तरपुस्तिका लेते ही यह सुनिश्चित कर लें कि इसमें 8 पृष्ठ है एवं सही क्रम में है।</li>
+            <li>उत्तरपुस्तिका प्राप्त होते ही परीक्षार्थी अपने प्रवेश-पत्र तथा उत्तरपुस्तिका पर मुद्रित विवरणों (Details) का मिलान कर यह अवश्य सुनिश्चित हो लें कि जो उत्तरपुस्तिका परीक्षक द्वारा उन्हें दी गई है, वह उन्हीं की है। भिन्न विवरणों की उत्तरपुस्तिका प्राप्त होने पर उसे तुरंत परीक्षक को वापस लौटा दिया जाए।</li>
+            <li>उत्तरपुस्तिका प्राप्त होने पर परीक्षार्थी उनके आवरण पृष्ठ के पीछे अंकित ’’परीक्षार्थियों के लिए निर्देश’ अवश्य पढ़े एवं उसका अनुपालन करें।</li>
+            <li>परीक्षार्थी अपनी उत्तरपुस्तिका के कवर पृष्ठ के ऊपरी बायें तथा दायें भागों में क्रमांक-(1) में अपने उत्तर देने का माध्यम अंकित करते हुए क्रमांक-(2) में अपना पूर्ण हस्ताक्षर अंकित करें। इसके अलावा अन्य मुद्रित विवरणों में किसी भी प्रकार से कोई छेड़-छाड़ नहीं करें।</li>
+            <li>प्रायोगिक परीक्षा की उत्तरपुस्तिका के आवरण पृष्ठ के निचले बायें एवं दायें भागों को परीक्षार्थी द्वारा कदापि नहीं भरा जाएगा। अगर परीक्षार्थी इस भाग को भरते हैं, तो परीक्षार्थी का इस विषय में परीक्षाफल रद्द किया जा सकता है। ये दोनो भाग आंतरिक/बाह्य परीक्षकों को भरने के लिए दिया गया है।</li>
+            <li>उत्तरपुस्तिका के पन्नों के दोनो पृष्ठों पर तथा प्रत्येक लाइन पर लिखें एवं पृष्ठों को नष्ट न करें।</li>
+            <li>यदि रफ कार्य करने की आवश्यकता हो, तो परीक्षार्थी उत्तरपुस्तिका के अंतिम पृष्ठ पर रफ कार्य करके उसे काट दे/क्रॉस (x) कर दें।</li>
+            <li>उत्तरपुस्तिका के आंतरिक पृष्ठों पर दाहिने हाशिए में लाइन खींचकर सादा स्थान छोड़ रखा गया है। शेष स्थान रूल्ड है। परीक्षार्थी दाहिने हाशिए के सादे स्थान में कुछ भी नहीं लिखेंगें, चूँकि यह भाग परीक्षक के उपयोग के लिए है।</li>
+            <li>उत्तरपुस्तिका के पृष्ठों को मोड़े-फाड़े नहीं तथा बीच-बीच में व्यर्थ ही खाली न छोड़े।</li>
+            <li>प्रश्न-पत्र में दी हुई संख्या के अनुसार अपने उत्तरों की संख्या लिखें।</li>
+            <li>व्हाइटनगर, ब्लेड तथा नाखून का इस्तेमाल करना सर्वथा वर्जित है, अन्यथा परीक्षाफल अमान्य कर दिया जाएगा।</li>
+            <li>प्रश्न्नोत्तर के समाप्त होने पर अंतिम में नीचे एक क्षैतिज रेखा खींच दें।</li>
+            <li>आंतरिक परीक्षक द्वारा उपलब्ध कराये गए उपस्थिति-पत्रक में परीक्षार्थी द्वारा यथा-स्तम्भ परीक्षा की तिथि अंकित करते हुए उत्तरपुस्तिका की क्रम संख्या लिखकर अपना हस्ताक्षर किया जाएगा। परीक्षार्थी की उपस्थित, अनुपस्थित एवं निष्कासन से संबंधित संगत गोले को नीले/काले पेन से परीक्षक द्वारा भरा जाएगा न कि परीक्षार्थी द्वारा।</li>
+            <li>परीक्षार्थी अपनी उत्तरपुस्तिका को आन्तरिक परीक्षक के पास जमा किये बिना परीक्षा भवन न छोड़े।</li>
+            <li>परीक्षा केन्द्र में कैलकुलेटर, मोबाइल फोन, इयर फोन, पेजर, ब्लूटूथ या इस प्रकार का कोई अन्य इलेक्ट्रॉनिक उपकरण ले जाना सख्त मना है।</li>
+        </ol>
+    </div>
+
+</div>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadAdmitCardPdf() {
+            const element = document.getElementById('admitCardContent');
+            html2pdf().from(element).set({
+                margin: [2, 3, 3,3],
+                filename: 'PracticalAdmitCard_'+ '@Model.RegistrationNo' +'.pdf',
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).save().then(() => {
+                setTimeout(() => window.close(), 1000);
+            });
+        }
+    </script>
+}

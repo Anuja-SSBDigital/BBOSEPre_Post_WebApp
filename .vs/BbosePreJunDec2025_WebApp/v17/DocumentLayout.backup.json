@@ -1,0 +1,357 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\services\\documentdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\services\\documentdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\allpracticaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\allpracticaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\practicaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\practicaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\student\\practicaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\student\\practicaladmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\theoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\theoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\student\\theoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\student\\theoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\downloadselecteddummy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\downloadselecteddummy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\alltheoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\alltheoryadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\downloadselectedtheory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\downloadselectedtheory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\downloadselectedpractical.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\downloadselectedpractical.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\student\\dummyadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\student\\dummyadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\alldummyadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\alldummyadmitcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|c:\\workspace\\applications\\bboseprejundec2025_webapp\\bboseprejundec2025_webapp\\views\\home\\dummydownload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42DF390C-7E7F-48B5-A08C-44D92AFF6303}|BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp.csproj|solutionrelative:bboseprejundec2025_webapp\\views\\home\\dummydownload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 273,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAI4AAAAAAAAAAAAAAKYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T06:47:32.624Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "JwtService.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Services\\JwtService.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Services\\JwtService.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Services\\JwtService.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Services\\JwtService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAnwBMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T07:05:53.532Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\appsettings.json",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\appsettings.json",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\appsettings.json*",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\appsettings.json*",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-25T07:05:22.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Program.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Program.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Program.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T02:38:42.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAACYBAAAAAAAAAAAjwDUBAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-24T07:25:58.561Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAjwCEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-24T06:43:19.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TheoryAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\TheoryAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Student\\TheoryAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\TheoryAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Student\\TheoryAdmitCard.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAD4vzIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:58:32.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TheoryAdmitcard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\TheoryAdmitcard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\TheoryAdmitcard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\TheoryAdmitcard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\TheoryAdmitcard.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAH8AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:58:21.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DownloadSelectedTheory.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedTheory.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedTheory.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedTheory.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedTheory.cshtml",
+              "ViewState": "AgIAAJIAAAAAAAAAAAAuwJ4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:57:57.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AllTheoryAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllTheoryAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllTheoryAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllTheoryAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllTheoryAdmitCard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:57:36.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PracticalAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\PracticalAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Student\\PracticalAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\PracticalAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Student\\PracticalAdmitCard.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAAD4AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:19:10.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AllPracticalAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllPracticalAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllPracticalAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllPracticalAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllPracticalAdmitCard.cshtml",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAEsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:18:55.06Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PracticalAdmitcard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\PracticalAdmitcard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\PracticalAdmitcard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\PracticalAdmitcard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\PracticalAdmitcard.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAADEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:18:08.721Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DocumentDetails.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Services\\DocumentDetails.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Services\\DocumentDetails.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Services\\DocumentDetails.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Services\\DocumentDetails.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAgwEYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T06:21:54.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DownloadSelectedDummy.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedDummy.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedDummy.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedDummy.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedDummy.cshtml",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAAAFEAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-16T05:46:08.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DummyAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\DummyAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Student\\DummyAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Student\\DummyAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Student\\DummyAdmitCard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-16T05:45:47.968Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "DummyDownload.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DummyDownload.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\DummyDownload.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DummyDownload.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\DummyDownload.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAMcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-16T05:45:25.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Controllers\\StudentController.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Controllers\\StudentController.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAjwDQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T05:44:36.321Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAjwBsBAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T06:55:17.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AllDummyAdmitCard.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllDummyAdmitCard.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllDummyAdmitCard.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\AllDummyAdmitCard.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\AllDummyAdmitCard.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAmwDgAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-13T07:15:29.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "DownloadSelectedPractical.cshtml",
+              "DocumentMoniker": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedPractical.cshtml",
+              "RelativeDocumentMoniker": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedPractical.cshtml",
+              "ToolTip": "C:\\WorkSpace\\Applications\\BbosePreJunDec2025_WebApp\\BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedPractical.cshtml",
+              "RelativeToolTip": "BbosePreJunDec2025_WebApp\\Views\\Home\\DownloadSelectedPractical.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAD4v5IAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T06:18:39.371Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

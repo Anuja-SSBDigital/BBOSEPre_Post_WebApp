@@ -1,0 +1,40 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admit Card</title>
+    <style>
+        .full-width-logo {
+            width: 100%;
+            margin-top: 20px; /* space from top */
+        }
+
+            .full-width-logo img {
+                width: 100%;
+                height: auto;
+            }
+
+    </style>
+</head>
+<body>
+    <div class="full-width-logo">
+        <img src="~/images/logo_bseb_homepage.jpg" alt="BSEB Logo" />
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="@Url.Action("Login", "Account")"
+           style="display: inline-block; font-size: 20px; font-weight: bold; text-decoration: none; color: white; background-color: #6F42C1; padding: 12px 20px; border-radius: 6px; margin: 10px;">
+            Click here for 12th BBOSE 2nd Senior  Secondary  Examination , December 2024 (College Login)
+        </a>
+        <br />
+        <a href="@Url.Action("CandidateLogin", "Student")"
+           style="display: inline-block; font-size: 20px; font-weight: bold; text-decoration: none; color: white; background-color: #004085  ; padding: 12px 20px; border-radius: 6px; margin: 10px;">
+            Click here for 12th BBOSE 2nd Senior  Secondary Examination , December 2024 (Student Login)
+        </a>
+    </div>
+    <p>Current URL: @ViewBag.CurrentUrl</p>
+</body>
+</html>

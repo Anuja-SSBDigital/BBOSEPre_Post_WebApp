@@ -1,0 +1,176 @@
+﻿@using BbosePreJunDec2025_WebApp.ViewModels
+@model BbosePreJunDec2025_WebApp.ViewModels.AdmitCardViewModel
+
+@{
+    ViewData["Title"] = "Theory Admit Card";
+}
+
+<!-- Download Button -->
+<div class="text-end mb-2">
+    <button class="btn btn-danger btn-sm" onclick="downloadAdmitCardPdf()">
+        <i class="bi bi-file-earmark-pdf"></i> Download PDF
+    </button>
+</div>
+
+<!-- Admit Card Content -->
+<div id="admitCardContent" class="container border rounded p-2 shadow-sm bg-white"
+     style="font-size:11px; font-family: 'Segoe UI','Noto Sans Devanagari',sans-serif; color:#212529; line-height:1.4;">
+    
+    <div class="text-center mb-1">
+        <img src="~/images/bseb_logo.jpg" alt="BSEB Logo" style="height:45px;" />
+    </div>
+
+    <div class="d-flex align-items-center mb-2">
+        <img src="~/images/BBOSE_logo.jpg" class="me-1" style="height:45px;" />
+        <div class="text-center w-100">
+            <div class="fw-bold">बिहार विद्यालय परीक्षा समिति द्वारा संचालित</div>
+            <div class="fw-bold text-uppercase">बिहार मुक्त विद्यालयी शिक्षण एवं परीक्षा बोर्ड, पटना</div>
+            <div class="fw-bold text-uppercase">BIHAR BOARD OF OPEN SCHOOLING & EXAMINATION, PATNA</div>
+            <div class="fw-bold">
+                @(Model.ExamSession == "December 2025" ? "द्वितीय" : "प्रथम")  उच्चतर माध्यमिक (12वीं) परीक्षा,
+                @(Model.ExamSession == "December 2025" ? "दिसम्बर-2025" : "जून-2025") /
+                @(Model.ExamSession == "December 2025" ? "Second" : "First") Senior Secondary (12th) Examination, @Model.ExamSession
+            </div>
+            <div class="fw-bold text-decoration-underline">सैद्धांतिक परीक्षा का प्रवेश पत्र / Admit Card for Theory Examination</div>
+        </div>
+    </div>
+
+    <table style="font-size:11px; width:100%; table-layout:fixed; border-collapse:collapse;">
+        <tr>
+            <td style="width:20%;">Exam Roll No:</td>
+            <td style="width:30%;">@Model.ExamRollNo</td>
+            <td style="width:30%;" colspan="2"></td>
+            <td style="width:20%;" rowspan="7" align="center" valign="top">
+               @*  <img src="@($"https://localhost:7081/Images/Photo/{Model.PhotoFileName}")" alt="Student Photo" style="width:120px; height:160px;" /> *@
+                 <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Photo/{Model.PhotoFileName}")" alt="Student Photo" style="width:120px; height:160px;" /> 
+                <br />
+               @*  <img src="@($"https://localhost:7081/Images/sign/{Model.SignFileName}")" alt="Signature" style="width:120px; height:auto; margin-top:0px;" /> *@
+                <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Sign/{Model.SignFileName}")" alt="Signature" style="width:120px; height:auto; margin-top:0px;" /> 
+            </td>
+        </tr>
+        <tr><td>Registration No.:</td><td>@Model.RegistrationNo</td><td colspan="2"></td></tr>
+        <tr><td>Candidate's Name:</td><td>@Model.CandidateName</td><td colspan="2"></td></tr>
+        <tr><td>Father's/Husband's Name:</td><td>@Model.FatherOrHusbandName</td><td colspan="2"></td></tr>
+        <tr><td>Mother's Name:</td><td>@Model.MotherName</td><td>Date of Birth:</td><td>@Model.DateOfBirth.ToString("dd-MM-yyyy")</td></tr>
+        <tr><td>Aadhar No:</td><td>@Model.AadharNo</td><td>Category:</td><td>@Model.Category</td></tr>
+        <tr><td>Gender:</td><td>@Model.Gender</td><td colspan="2"></td></tr>
+        <tr><td>Study Center Code & Name:</td><td colspan="4">@Model.StudyCenterCode - @Model.StudyCenterName</td></tr>
+        <tr><td>Exam Center Code & Name:</td><td colspan="4">@Model.ExamCenterCode - @Model.ExamCenterName</td></tr>
+    </table>
+    <br />
+
+
+    <h6 class="fw-bold text-dark mt-1 mb-1">Subjects</h6>
+    <table class="table table-bordered table-sm mb-2" style="font-size: 12px; color: black; text-align: center; border: 1px solid black;">
+        <thead">
+            <tr>
+                <th>मुख्य विषय का कोड एवं नाम<br /><small>Main Subject's Code & Name</small></th>
+                <th>परीक्षा की तिथि<br /><small>Date of Exam</small></th>
+                <th>पाली<br /><small>Shift</small></th>
+                <th>परीक्षा का समय<br /><small>Time of Exam</small></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var subject in Model.MainSubjects ?? new List<SubjectDetail>())
+            {
+                <tr>
+                    <td>@subject.SubjectName (@subject.SubjectCode)</td>
+                    <td>
+                        @(subject.ExamDate != null
+                                            ? subject.ExamDate.Value.ToString("dd-MM-yyyy") + " (" + subject.Examday + ")"
+                                            : "XX-XX-XXXX")
+                </td>
+                <td>@(string.IsNullOrWhiteSpace(subject.Examshift) ? "-" : subject.Examshift)</td>
+                <td>@(string.IsNullOrWhiteSpace(subject.ExamTime) ? "XX:XX to XX:XX" : subject.ExamTime)</td>
+            </tr>
+            }
+
+            @* Section Heading for Additional Subjects *@
+            @if (Model.AdditionalSubjects?.Any() == true)
+            {
+                <tr style="background-color: #f2f2f2;">
+                    <th colspan="4" style="text-align: left; font-size: 13px; font-weight: bold;">
+                        <small>अतिरिक्त विषय</small><br /><small>Additional Subject's Code & Name</small>
+                    </th>
+                </tr>
+
+                @foreach (var subject in Model.AdditionalSubjects)
+                {
+                    <tr>
+                        <td>@subject.SubjectName (@subject.SubjectCode)</td>
+                        <td>
+                            @(subject.ExamDate != null
+                                                ? subject.ExamDate.Value.ToString("dd-MM-yyyy") + " (" + subject.Examday + ")"
+                                                : "XX-XX-XXXX")
+                </td>
+                <td>@(string.IsNullOrWhiteSpace(subject.Examshift) ? "-" : subject.Examshift)</td>
+                <td>@(string.IsNullOrWhiteSpace(subject.ExamTime) ? "XX:XX to XX:XX" : subject.ExamTime)</td>
+            </tr>
+                        }
+            }
+        </tbody>
+    </table>
+
+    <!-- Signatures -->
+    <div class="d-flex justify-content-between mt-3" style="font-size:10px;">
+        <div class="text-center" style="width:45%;">
+            <div style="height:35px;"></div>
+            <div>अध्ययन केंद्र समन्वयक का हस्ताक्षर एवं मुहर</div>
+        </div>
+        <div class="text-center" style="width:45%;">
+            <img src="@Url.Content("~/images/Controller_sign.jpg")" style="height:35px;" />
+            <div>परीक्षा नियंत्रक का हस्ताक्षर</div>
+        </div>
+    </div>
+
+
+    <div class="mt-3 p-2 border rounded bg-light"
+         style="font-size:8px; line-height:1.6;">
+
+        <div class="text-center mb-1 fw-bold text-decoration-underline">
+            परीक्षार्थी के लिए आवश्यक निर्देश
+        </div>
+
+        <ol style="padding-left:12px; margin-bottom:0;
+               overflow-wrap:anywhere; word-break:normal;
+               line-height:1.6;">
+            <li>प्रवेश पत्र को परीक्षा के दिन केन्द्र पर अवश्य लायें और मांग करने पर प्रस्तुत करें। प्रवेश पत्र पर अध्ययन केन्द्र के को-ऑर्डिनेटर का हस्ताक्षर एवं मुहर नहीं रहने पर प्रवेश पत्र की मान्यता नहीं दी जाएगी।</li>
+            <li>प्रथम पाली के परीक्षार्थी को परीक्षा प्रारम्भ होने के समय पूर्वाहन 09:30 बजे से 30 मिनट पूर्व अर्थात् पूर्वाह्न 09:00 बजे तक तथा द्वितीय पाली के परीक्षार्थी को द्वितीय पाली के परीक्षा प्रारम्भ होने के समय अपराह्न 02:00 बजे से 30 मिनट पूर्व अर्थात् अपराह्न 01:30 बजे तक ही परीक्षा भवन में प्रवेश की अनुमति दी जाएगी। विलम्ब से आने वाले परीक्षार्थी को परीक्षा भवन में प्रवेश की अनुमति नहीं मिलेगी।</li>
+            <li>प्रत्येक पाली में निर्धारित परीक्षा अवधि के प्रारंभिक 15 मिनट का 'कूलिंग ऑफ समय' प्रश्न पत्र को पढ़ने के लिए मिलेगा। उसके दौरान उत्तर न लिखें। प्रश्नों को पढ़कर शांतिपूर्ण ढंग से सोचकर परीक्षा प्रारंभ होने की घंटी के बाद उत्तर लिखें।</li>
+            <li>
+                <div style="font-size:9px; line-height:16px;">
+                    परीक्षा भवन में जूता-मोजा पहन कर आना सर्वथा वर्जित है अन्यथा परीक्षा भवन में प्रवेश की अनुमति नहीं मिलेगी।
+                    परीक्षा केन्द्र में कैलकुलेटर, मोबाइल फोन, ब्लूटूथ, ईयरफोन या अन्य इलेक्ट्रॉनिक गैजेट्स आदि    लाना \ प्रयोग
+                    करना वर्जित है। परीक्षार्थी परीक्षा भवन में प्रवेश पत्र एवं पेन के अलावा कुछ भी नहीं ले जाएँगे और निर्दिष्ट
+                    स्थान/ सीट पर ही बैठेंगे।
+                </div>
+            </li>
+            <li>परीक्षार्थी को प्रत्येक विषय की परीक्षा के लिए एक डाटायुक्त उत्तरपुस्तिका मिलेगी, जिस पर परीक्षार्थी की विवरणी अंकित रहेगा। परीक्षार्थी उत्तरपुस्तिका प्राप्त करने के उपरांत जाँच कर आश्वस्त हो लेंगे कि यह उत्तरपुस्तिका उन्हीं की है। अतिरिक्त उत्तरपुस्तिका नहीं दी जाएगी।</li>
+            <li>उत्तरपुस्तिका प्राप्त होने पर परीक्षार्थी उनके आवरण पृष्ठ पर अंकित “परीक्षार्थियों के लिए निर्देश" अवश्य पढ़ेंगे एवं उसका अनुपालन करेंगे।</li>
+            <li>परीक्षार्थी द्वारा उत्तरपुस्तिका के कवर पृष्ठ के बायाँ भाग में केवल विषय का नाम एवं उत्तर देने का माध्यम अंकित किया जाएगा। दाहिना भाग में निर्दिष्ट स्थान में प्रश्न पत्र क्रमांक अंकित करते हुए अपना पूरा नाम एवं विषय का नाम अंकित कर परीक्षार्थी द्वारा अपना पूर्ण हस्ताक्षर किया जाएगा।</li>
+            <li>उत्तरपुस्तिका के पृष्ठों को मोड़ेंगे-फाड़ेंगे नहीं तथा बीच-बीच में व्यर्थ ही खाली नहीं छोड़ेगें ।</li>
+            <li>प्रश्न-पत्र में दी हुई संख्या के अनुसार अपने उत्तरों की संख्या लिखेंगे तथा प्रश्नोत्तर के समाप्त होने पर अंतिम में एक नीचे क्षैतिज रेखा खींच देंगे।</li>
+            <li>यदि उ०पु० में रफ कार्य करने की आवश्यकता हो, तो परीक्षार्थी उत्तरपुस्तिका के अन्तिम पृष्ठ पर रफ कार्य कर सकते हैं परन्तु परीक्षोपरान्त परीक्षार्थी द्वारा उस रफ कार्य को काट/ क्रॉस (X) कर देना अनिवार्य होगा।</li>
+            <li>उपस्थिति पत्रक (A एवं B) के निर्दिष्ट स्थान में परीक्षार्थी द्वारा प्रत्येक विषय की परीक्षा में प्रश्न पत्र क्रमांक एवं उत्तरपुस्तिका की क्रम संख्या अंकित करते हुए अपना पूर्ण हस्ताक्षर किया जाएगा।</li>
+            <li>परीक्षा कक्ष में एक-दूसरे से मदद लेने या देने, बातचीत करने अथवा किसी प्रकार का कदाचार अपनाने के अपराध में पकड़े गये परीक्षार्थी को परीक्षा से निष्कासित कर दिया जाएगा। उत्तरपुस्तिका पर व्हाईटनर, इरेजर, नाखून, ब्लेड आदि का इस्तेमाल करना सर्वथा वर्जित है। ऐसा पाए जाने पर कदाचार का मामला मानते हुए परीक्षाफल अमान्य (Invalid) कर दिया जाएगा।</li>
+            <li>परीक्षा प्रारम्भ होने के बाद किसी भी परीक्षार्थी को परीक्षा केन्द्र से बाहर जाने की अनुमति नहीं होगी। वीक्षक को समर्पित उत्तरपुस्तिका परीक्षार्थी को पुनः नहीं लौटायी जाएगी।</li>
+            <li>यदि किसी अध्ययन केन्द्र के को-ऑर्डिनेटर द्वारा अपने अध्ययन केन्द्र के किसी भी परीक्षार्थी के निर्गत हुए प्रवेश पत्र में उसके किसी भी विवरण में अपने स्तर से सुधार/परिवर्तन कर दिया जाता है, तो उस सुधार को बिल्कुल मान्यता नहीं देते हुए केन्द्राधीक्षक द्वारा उस परीक्षार्थी को मात्र उसके प्रवेश पत्र, रौल शीट तथा उपस्थिति पत्रक में अंकित विवरणों के आधार पर ही परीक्षा में सम्मिलित कराया जाएगा। साथ ही प्रवेश पत्र के मुद्रित विवरण में परिवर्तन करने वाले अध्ययन केन्द्र के को-ऑर्डिनेटर के विरूद्ध नियमानुसार प्रशासनिक एवं कानूनी कार्रवाई की जाएगी।</li>
+        </ol>
+    </div>
+</div>
+
+<!-- PDF Download Script -->
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadAdmitCardPdf() {
+            const element = document.getElementById('admitCardContent');
+                    html2pdf().from(element).set({
+            margin: [2, 3, 3, 3],
+            filename: 'TheoryAdmitCard.pdf',
+            html2canvas: { scale: 1.5 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).save().then(() => setTimeout(() => window.close(), 1000));
+        }
+    </script>
+}

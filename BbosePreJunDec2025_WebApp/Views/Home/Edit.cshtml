@@ -1,0 +1,115 @@
+﻿@model BbosePreJunDec2025_WebApp.DTO.StudentDetailsDto
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<h2 class="text-primary mb-4 fw-bold" style="font-family: 'Segoe UI', sans-serif;">
+    ✏️ Update Student Details
+</h2>
+
+
+
+@if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty] != null)
+{
+    <div style="background-color: #a94442; color: white; padding: 15px; border-radius: 6px;">
+        @foreach (var error in ViewData.ModelState[string.Empty].Errors)
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" style="background-color: #e6f2ff; padding: 30px; border-radius: 12px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);">
+
+    <input type="hidden" asp-for="PkStudentId" />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="RegistrationNumber" class="form-label fw-semibold text-primary">Registration No</label>
+            <input asp-for="RegistrationNumber" class="form-control" readonly />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="StudentFullName" class="form-label fw-semibold text-primary">Student Name</label>
+            <input asp-for="StudentFullName" class="form-control" />
+            <span asp-validation-for="StudentFullName" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="FatherName" class="form-label fw-semibold text-primary">Father Name</label>
+            <input asp-for="FatherName" class="form-control" />
+            <span asp-validation-for="FatherName" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="MotherName" class="form-label fw-semibold text-primary">Mother Name</label>
+            <input asp-for="MotherName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="DateOfBirth" class="form-label fw-semibold text-primary">Date of Birth</label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="FkGenderId" class="form-label fw-semibold text-primary">Gender</label>
+            <select asp-for="FkGenderId" asp-items="ViewBag.Genders" class="form-select">
+                <option value="">-- Select Gender --</option>
+            </select>
+            <span asp-validation-for="FkGenderId" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="FkCasteCategoryId" class="form-label fw-semibold text-primary">Caste Category</label>
+            <select asp-for="FkCasteCategoryId" asp-items="ViewBag.CasteCategories" class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="FkCasteCategoryId" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="MobileNo" class="form-label fw-semibold text-primary">Mobile No</label>
+            <input asp-for="MobileNo" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="EmailId" class="form-label fw-semibold text-primary">Email</label>
+            <input asp-for="EmailId" class="form-control" />
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Address" class="form-label fw-semibold text-primary">Address</label>
+            <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+        </div>
+
+        <!-- Photo Section -->
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold text-primary">Student Photo</label><br />
+            <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Photo/{Model.PhotoFileName}")"
+                 alt="Photo"
+                 class="img-thumbnail mb-2 shadow-sm"
+                 style="max-height: 150px;" />
+            <input type="file" name="PhotoUpload" class="form-control mt-2" accept="image/*" />
+        </div>
+
+        <!-- Signature Section -->
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold text-primary">Signature</label><br />
+            <img src="@($"https://intermediate.biharboardonline.com/bbose25/Images/Sign/{Model.SignFileName}")"
+                 alt="Signature"
+                 class="img-thumbnail mb-2 shadow-sm"
+                 style="max-height: 150px;" />
+            <input type="file" name="SignatureUpload" class="form-control mt-2" accept="image/*" />
+        </div>
+
+    <div class="d-flex gap-3 mt-4">
+        <button type="submit" class="btn btn-primary px-4 shadow-sm">💾 Save Changes</button>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary px-4">🔙 Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

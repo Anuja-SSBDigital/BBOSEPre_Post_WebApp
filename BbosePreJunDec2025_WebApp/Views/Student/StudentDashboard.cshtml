@@ -1,0 +1,125 @@
+﻿@model BbosePreJunDec2025_WebApp.ViewModels.StudentDashBoardViewModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.25px;
+        line-height: 1.6;
+        background-color: #cfe2f3; /* 🌥 Light bluish background */
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        background-color: #f9fcff;
+    }
+
+    .table th {
+        width: 30%;
+        background-color: #eef7f2;
+    }
+
+    .table tr:nth-child(even) th {
+        background-color: #ffffff;
+    }
+
+    .table tr:nth-child(even) td {
+        background-color: #ffffff;
+    }
+
+    .table tr:nth-child(odd) td {
+        background-color: #eef7f2;
+    }
+
+    .img-thumbnail {
+        border-radius: 0.5rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow rounded-4 p-4">
+        <!-- Header with Logo and Title -->
+        <div class="d-flex flex-column align-items-center text-center mb-4">
+            <img src="~/images/BBOSE_LOGO.JPG" alt="BBOSE Logo" class="mb-3" style="max-height: 100px;" />
+            <h3 class="text-success fw-bold">🎓 Student Dashboard</h3>
+        </div>
+
+        <!-- Student Info -->
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered rounded-3 overflow-hidden">
+                <tbody>
+                    <tr>
+                        <th>Student Name:</th>
+                        <td>@Model.StudentName</td>
+                    </tr>
+                    <tr>
+                        <th>Registration No:</th>
+                        <td>@Model.RegistrationNo</td>
+                    </tr>
+                    <tr>
+                        <th>Study Center Code:</th>
+                        <td>@Model.StudyCenterCode</td>
+                    </tr>
+                    <tr>
+                        <th>Study Center Name:</th>
+                        <td>@Model.StudyCenterName</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Photo & Signature -->
+        <div class="row mb-4">
+            <div class="col-md-6 text-center">
+                <label class="fw-semibold text-primary">Photo</label><br />
+                <img src="@($"http://intermediate.biharboardonline.com/bbose25/Images/Photo/{Model.PhotoFileName}")"
+                     alt="Photo"
+                     class="img-thumbnail mt-2"
+                     style="max-height:150px;" />
+            </div>
+            <div class="col-md-6 text-center">
+                <label class="fw-semibold text-primary">Signature</label><br />
+                <img src="@($"http://intermediate.biharboardonline.com/bbose25/Images/Sign/{Model.SignFileName}")"
+                     alt="Signature"
+                     class="img-thumbnail mt-2"
+                     style="max-height:80px;" />
+            </div>
+        </div>
+
+        <!-- Document Links -->
+        <h5 class="fw-bold text-secondary mb-3">📄 Active Document Downloads</h5>
+        <div>
+            @if (Model.activeDocumentsLinks != null && Model.activeDocumentsLinks.Any())
+            {
+                foreach (var doc in Model.activeDocumentsLinks)
+                {
+                    var urlWithRegNo = $"{doc.DocumentUrl}?regNo={@Model.RegistrationNo}";
+                    <button class="btn btn-danger btn-sm mb-2 me-2" onclick="downloadDocument('@urlWithRegNo')">
+                        <i class="bi bi-download"></i> @doc.DocumentMessage
+                    </button>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No documents available at the moment.</p>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function downloadDocument(url) {
+            if (url && url !== "null") {
+                window.open(url, '_blank');
+            } else {
+                alert("Download URL is not available.");
+            }
+        }
+    </script>
+}

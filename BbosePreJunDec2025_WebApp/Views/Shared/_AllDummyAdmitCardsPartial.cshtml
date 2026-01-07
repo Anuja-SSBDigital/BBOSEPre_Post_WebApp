@@ -1,0 +1,164 @@
+﻿@model List<BbosePreJunDec2025_WebApp.ViewModels.AdmitCardViewModel>
+
+@{
+    ViewData["Title"] = " All Dummy Admit Cards";
+}
+
+<!-- Download All PDF Button -->
+<div class="text-end mb-2">
+    <button class="btn btn-danger btn-sm" onclick="downloadAllAdmitCards()">
+        <i class="bi bi-file-earmark-pdf"></i> Download All Dummy Admit Cards (PDF)
+    </button>
+</div>
+
+<!-- Admit Card Container -->
+<div id="allAdmitCards">
+    @foreach (var student in Model)
+    {
+        <div class="page-break container border rounded p-2 shadow-sm bg-white mb-4" style="font-size: 12px; line-height: 1.5; font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; color: black;">
+            <!-- Top Center Logo -->
+            <div class="text-center mb-2">
+                <img src="~/images/bseb_logo.jpg" alt="Top Logo" style="height: 50px;" />
+            </div>
+
+            <!-- Heading -->
+            <div class="d-flex align-items-center mb-2">
+                <div class="me-2">
+                    <img src="~/images/BBOSE_logo.jpg" alt="Left Logo" style="height: 50px;" />
+                </div>
+                <div class="text-center w-100">
+                    <div class="fw-bold">बिहार विद्यालय परीक्षा समिति द्वारा संचालित</div>
+                    <div class="fw-bold text-uppercase">बिहार मुक्त विद्यालयी शिक्षण एवं परीक्षा बोर्ड, पटना</div>
+                    <div class="fw-bold text-uppercase">BIHAR BOARD OF OPEN SCHOOLING & EXAMINATION, PATNA</div>
+                    <div class="fw-bold">उच्च माध्यमिक द्वितीय परीक्षा, दिसंबर 2024</div>
+                    <div class="fw-bold text-decoration-underline">डमी प्रवेश पत्र / Dummy Admit Card</div>
+                </div>
+            </div>
+
+            <!-- Student Info + Photo -->
+            <div class="row mb-2">
+                <div class="col-9">
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Exam Roll No:</div><div class="col-8">@student.ExamRollNo</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Registration No:</div><div class="col-8">@student.RegistrationNo</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Candidate Name:</div><div class="col-8">@student.CandidateName</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Father's/Husband's Name:</div><div class="col-8">@student.FatherOrHusbandName</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Mother's Name:</div><div class="col-8">@student.MotherName</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Date of Birth:</div><div class="col-8">@student.DateOfBirth.ToString("dd/MM/yyyy")</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Aadhar No:</div><div class="col-8">@student.AadharNo</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Category:</div><div class="col-8">@student.Category</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Gender:</div><div class="col-8">@student.Gender</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Study Centre:</div><div class="col-8">@student.StudyCenterCode - @student.StudyCenterName</div></div>
+                    <div class="row mb-1"><div class="col-4 fw-semibold">Examination Centre:</div><div class="col-8">@student.ExamCenterCode - @student.ExamCenterName</div></div>
+                </div>
+
+                <!-- Right Column: Photo -->
+                <div class="col-3 text-center">
+                    <div class="border" style="width: 100px; height: 120px; margin: auto;">
+                        @if (!string.IsNullOrEmpty(student.PhotoBase64))
+                        {
+                            <img src="@student.PhotoBase64" alt="Photo" style="width: 100%; height: 100%; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <span class="d-block mt-5">Photo</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects Table -->
+            <h6 class="fw-bold mb-2" style="font-size: 13px;">Subjects</h6>
+            <table class="table table-bordered table-sm mb-2" style="font-size: 12px; text-align: center;">
+                <thead>
+                    <tr>
+                        <th>Main Subject</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sub in student.MainSubjects)
+                    {
+                        <tr>
+                            <td>@sub.SubjectName (@sub.SubjectCode)</td>
+                            <td>@(sub.ExamDate?.ToString("dd-MM-yyyy") ?? "XX-XX-XXXX")</td>
+                            <td>@(sub.ExamTime ?? "XX:XX TO XX:XX")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (student.AdditionalSubjects?.Any() == true)
+            {
+                <h6 class="fw-bold mb-2" style="font-size: 13px;">Additional Subjects</h6>
+                <table class="table table-bordered table-sm mb-2" style="font-size: 12px; text-align: center;">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sub in student.AdditionalSubjects)
+                        {
+                            <tr>
+                                <td>@sub.SubjectName (@sub.SubjectCode)</td>
+                                <td>@(sub.ExamDate?.ToString("dd-MM-yyyy") ?? "XX-XX-XXXX")</td>
+                                <td>@(sub.ExamTime ?? "XX:XX TO XX:XX")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            <!-- Signatures -->
+            <div class="d-flex justify-content-between mt-5">
+                <div class="text-center" style="width: 45%;">
+                    <div style="height: 40px; margin-bottom: 4px;"></div>
+                    <div>अध्ययन केंद्र समन्वयक का हस्ताक्षर एवं मुहर</div>
+                </div>
+                <div class="text-center" style="width: 45%;">
+                    <img src="~/images/Controller_sign.jpg" alt="Signature" style="height: 40px;" />
+                    <div>परीक्षा नियंत्रक का हस्ताक्षर</div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="mt-3 p-2 border rounded" style="font-size: 11px;">
+                <div class="text-center mb-1">
+                    <strong style="text-decoration: underline;">परीक्षा के लिए आवश्यक निदेश:-</strong>
+                </div>
+                <ol style="padding-left: 18px;">
+                    <li>नाम, माता/पिता का नाम, फोटो या हस्ताक्षर में कोई त्रुटि हो तो सुधार करवाएं।</li>
+                    <li>समन्वयक ऑनलाइन सुधार करेंगे।</li>
+                    <li>Dummy Admit Card में रोल नंबर/परीक्षा केंद्र नहीं होगा, यह मूल प्रवेश पत्र में होगा।</li>
+                    <li>Dummy Admit Card से परीक्षा केंद्र में प्रवेश नहीं मिलेगा।</li>
+                </ol>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- PDF Script -->
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadAllAdmitCards() {
+            const element = document.getElementById('allAdmitCards');
+            html2pdf().from(element).set({
+                margin: [2, 5, 5, 5],
+                filename: 'AllDummyAdmitCards.pdf',
+                html2canvas: { scale: 1.5 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).save();
+        }
+    </script>
+    <style>
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+}
+
+
